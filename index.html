@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SortLab — Algorithm Visualizer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    
+   
+
+  <!-- SCANLINE OVERLAY -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-bracket">[</span>
+        <span class="logo-text">SORT<span class="logo-accent">LAB</span></span>
+        <span class="logo-bracket">]</span>
+        <span class="logo-sub">v2.0 — Algorithm Visualizer</span>
+      </div>
+      <div class="header-controls">
+        <button class="icon-btn" id="soundToggle" title="Toggle Sound">
+          <svg id="soundIcon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <main class="main">
+
+    <!-- LEFT PANEL: Info + Algorithm Selection -->
+    <aside class="sidebar">
+
+      <!-- Algorithm Picker -->
+      <section class="panel" id="algoPanel">
+        <h2 class="panel-title"><span class="title-num">01</span> SELECT ALGORITHM</h2>
+        <div class="algo-grid">
+          <button class="algo-btn active" data-algo="bubble">Bubble Sort</button>
+          <button class="algo-btn" data-algo="selection">Selection Sort</button>
+          <button class="algo-btn" data-algo="insertion">Insertion Sort</button>
+          <button class="algo-btn" data-algo="merge">Merge Sort</button>
+          <button class="algo-btn" data-algo="quick">Quick Sort</button>
+        </div>
+      </section>
+
+      <!-- Info Panel -->
+      <section class="panel" id="infoPanel">
+        <h2 class="panel-title"><span class="title-num">02</span> RUNTIME INFO</h2>
+        <div class="info-grid">
+          <div class="info-row">
+            <span class="info-label">Algorithm</span>
+            <span class="info-value" id="infoAlgo">Bubble Sort</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Step</span>
+            <span class="info-value" id="infoStep">0 / 0</span>
+          </div>
+          <div class="info-row complexity-row">
+            <span class="info-label">Best Case</span>
+            <span class="info-value complexity" id="infoBest">O(n)</span>
+          </div>
+          <div class="info-row complexity-row">
+            <span class="info-label">Average</span>
+            <span class="info-value complexity" id="infoAvg">O(n²)</span>
+          </div>
+          <div class="info-row complexity-row">
+            <span class="info-label">Worst Case</span>
+            <span class="info-value complexity" id="infoWorst">O(n²)</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Space</span>
+            <span class="info-value complexity" id="infoSpace">O(1)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Algorithm Description -->
+      <section class="panel" id="descPanel">
+        <h2 class="panel-title"><span class="title-num">03</span> DESCRIPTION</h2>
+        <p class="algo-desc" id="algoDesc">
+          Bubble Sort repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order. The pass through the list is repeated until the list is sorted.
+        </p>
+      </section>
+
+      <!-- Array Config -->
+      <section class="panel" id="configPanel">
+        <h2 class="panel-title"><span class="title-num">04</span> ARRAY CONFIG</h2>
+        <div class="config-row">
+          <label class="config-label">Array Size: <span id="sizeVal">30</span></label>
+          <input type="range" id="arraySizeSlider" min="5" max="80" value="30" class="slider" />
+        </div>
+        <div class="config-row">
+          <label class="config-label">Speed: <span id="speedVal">Medium</span></label>
+          <input type="range" id="speedSlider" min="1" max="5" value="3" class="slider" />
+        </div>
+        <button class="gen-btn" id="generateBtn">⟳ Generate New Array</button>
+      </section>
+
+    </aside>
+
+    <!-- CENTER: Visualizer -->
+    <div class="visualizer-container">
+
+      <!-- Operation badge -->
+      <div class="op-badge" id="opBadge">READY</div>
+
+      <!-- Bar canvas -->
+      <div class="bar-canvas" id="barCanvas" role="img" aria-label="Sorting visualization bars"></div>
+
+      <!-- Playback Controls -->
+      <div class="controls-bar">
+        <div class="controls-group">
+          <button class="ctrl-btn" id="prevBtn" title="Previous Step" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="15 18 9 12 15 6"></polyline>
+              <line x1="9" y1="6" x2="9" y2="18"></line>
+            </svg>
+          </button>
+          <button class="ctrl-btn primary" id="playBtn" title="Play">
+            <svg id="playIcon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </button>
+          <button class="ctrl-btn" id="nextBtn" title="Next Step" disabled>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="9 18 15 12 9 6"></polyline>
+              <line x1="15" y1="6" x2="15" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <button class="ctrl-btn reset-btn" id="resetBtn" title="Reset">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 .49-4.9L1 10"></path>
+          </svg>
+          RESET
+        </button>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- TOOLTIP -->
+  <div class="tooltip" id="tooltip"></div>
+
+  <!-- AUDIO CONTEXT (hidden) -->
+   
+</body>
+<script src="script.js"></script>
+</html>
